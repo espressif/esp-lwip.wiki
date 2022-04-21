@@ -5,9 +5,9 @@
 | commit id | summary/ MR | Status |
 |-----------|-------------|-----------------|
 | [2e7efc48](https://github.com/david-cermak/esp-lwip/commit/2e7efc48) | WIP: Temporarily break ipv6 zoning to pass IT_* tests | IDF-4856 |
-| [22cae23c](https://github.com/david-cermak/esp-lwip/commit/22cae23c) | test/napt: Add unit test for IP forward with PBUF_REF | IDF-4797 |
+| [22cae23c](https://github.com/david-cermak/esp-lwip/commit/22cae23c) | test/napt: Add unit test for IP forward with PBUF_REF | IDF-4797:  [PR13](https://github.com/lwip-tcpip/lwip/pull/13) |
 | [a6c67f5d](https://github.com/david-cermak/esp-lwip/commit/a6c67f5d) | napt: Fix PBUF_REF type to clone the pbuf before forwarding | IDF-4800 |
-| [87a4aa2d](https://github.com/david-cermak/esp-lwip/commit/87a4aa2d) | PPP: Add test exhibiting empty packet null-deref | IDF-4797 |
+| [87a4aa2d](https://github.com/david-cermak/esp-lwip/commit/87a4aa2d) | PPP: Add test exhibiting empty packet null-deref | IDF-4797:  [PR13](https://github.com/lwip-tcpip/lwip/pull/13) |
 | [46d284ea](https://github.com/david-cermak/esp-lwip/commit/46d284ea) | PPP: Fix null-deref when processing wrong packet | IDF-4847:  [P10198](https://savannah.nongnu.org/patch/?10198), [P10013](https://savannah.nongnu.org/patch/?10013), [P10179](https://savannah.nongnu.org/patch/?10179), [B58817](https://savannah.nongnu.org/bugs/?58817) |
 | [ac177623](https://github.com/david-cermak/esp-lwip/commit/ac177623) | dns: Add API to clear dns cache | IDF-4839 |
 | [f0163d5a](https://github.com/david-cermak/esp-lwip/commit/f0163d5a) | timeout: Add function for deinit system timers | IDF-4847:  [P10198](https://savannah.nongnu.org/patch/?10198), [P10013](https://savannah.nongnu.org/patch/?10013), [P10179](https://savannah.nongnu.org/patch/?10179), [B58817](https://savannah.nongnu.org/bugs/?58817) |
@@ -40,7 +40,7 @@
 | [bc507222](https://github.com/david-cermak/esp-lwip/commit/bc507222) | ipv6: Add error check on joining incorrect multicast address | IDF-4799 |
 | [72105e53](https://github.com/david-cermak/esp-lwip/commit/72105e53) | tcp: Make retransmission timeout (RTO) configurable | IDF-4798:  [P10197](https://savannah.nongnu.org/patch/?10197) |
 | [0a9dad95](https://github.com/david-cermak/esp-lwip/commit/0a9dad95) | api_msg: Support sock close from another thread | IDF-4794 |
-| [5f246f5f](https://github.com/david-cermak/esp-lwip/commit/5f246f5f) | ci: Add unit test suite to validate tcp state transitions | IDF-4797 |
-| [4a2fb780](https://github.com/david-cermak/esp-lwip/commit/4a2fb780) | ci: Add github/lab build/run unit tests on linux | IDF-4797 |
-| [08f1b41d](https://github.com/david-cermak/esp-lwip/commit/08f1b41d) | ci: Update esp-lwip's version to 2.1.3-esp | IDF-4797 |
-| [dd27077a](https://github.com/david-cermak/esp-lwip/commit/dd27077a) | Fix compile error with GCC 8 in makefsdata | IDF-4797 |
+| [5f246f5f](https://github.com/david-cermak/esp-lwip/commit/5f246f5f) | ci: Add unit test suite to validate tcp state transitions | IDF-4797:  [PR13](https://github.com/lwip-tcpip/lwip/pull/13) |
+| [4a2fb780](https://github.com/david-cermak/esp-lwip/commit/4a2fb780) | ci: Add github/lab build/run unit tests on linux | IDF-4797:  [PR13](https://github.com/lwip-tcpip/lwip/pull/13) |
+| [08f1b41d](https://github.com/david-cermak/esp-lwip/commit/08f1b41d) | ci: Update esp-lwip's version to 2.1.3-esp | IDF-4797:  [PR13](https://github.com/lwip-tcpip/lwip/pull/13) |
+| [dd27077a](https://github.com/david-cermak/esp-lwip/commit/dd27077a) | Fix compile error with GCC 8 in makefsdata | IDF-4797:  [PR13](https://github.com/lwip-tcpip/lwip/pull/13) |
