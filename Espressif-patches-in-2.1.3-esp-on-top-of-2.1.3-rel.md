@@ -19,10 +19,10 @@
 | [ee4899bb](https://github.com/david-cermak/esp-lwip/commit/ee4899bb) | tcp_in: Fix for potential segment overflow | IDF-4852 |
 | [fb4623a4](https://github.com/david-cermak/esp-lwip/commit/fb4623a4) | nd6: Queue IPv6 packets while ND6 inprogress | IDF-4849 |
 | [b35d6385](https://github.com/david-cermak/esp-lwip/commit/b35d6385) | arp: Return ERR_MEM on ARP queue full | IDF-4849 |
-| [6c65a09e](https://github.com/david-cermak/esp-lwip/commit/6c65a09e) | ip_frag: Drop IPv6 packets larger than MTU | IDF-4846 |
+| [6c65a09e](https://github.com/david-cermak/esp-lwip/commit/6c65a09e) | ip_frag: Drop IPv6 packets larger than MTU | IDF-4846:  [P10199](https://savannah.nongnu.org/patch/?10199) |
 | [12bcb048](https://github.com/david-cermak/esp-lwip/commit/12bcb048) | ppp: Fix potential array overflow | IDF-4847:  [P10198](https://savannah.nongnu.org/patch/?10198), [P10013](https://savannah.nongnu.org/patch/?10013), [P10179](https://savannah.nongnu.org/patch/?10179), [B58817](https://savannah.nongnu.org/bugs/?58817) |
 | [02048871](https://github.com/david-cermak/esp-lwip/commit/02048871) | sockets: Fix free-select-locked  after udp close | IDF-4794 |
-| [afb13b4d](https://github.com/david-cermak/esp-lwip/commit/afb13b4d) | ip_frag: Drop IPv4 packets larger than MTU | IDF-4846 |
+| [afb13b4d](https://github.com/david-cermak/esp-lwip/commit/afb13b4d) | ip_frag: Drop IPv4 packets larger than MTU | IDF-4846:  [P10199](https://savannah.nongnu.org/patch/?10199) |
 | [ca4c7662](https://github.com/david-cermak/esp-lwip/commit/ca4c7662) | api_msg: Fixes for sock close from another thread | IDF-4794 |
 | [95d63b3e](https://github.com/david-cermak/esp-lwip/commit/95d63b3e) | sockets: Fix potential race when socket is closed already | IDF-4794 |
 | [8188897e](https://github.com/david-cermak/esp-lwip/commit/8188897e) | sockets: Fix select-waiter when socket closed abruptly | IDF-4794 |
@@ -37,7 +37,7 @@
 | [73a92e31](https://github.com/david-cermak/esp-lwip/commit/73a92e31) | dhcp: Enable custom config for timeouts, thresholds, delays | IDF-4817:  [PR12](https://github.com/lwip-tcpip/lwip/pull/12), [P10194](https://savannah.nongnu.org/patch/?10194) |
 | [14bba8e3](https://github.com/david-cermak/esp-lwip/commit/14bba8e3) | dhcp: Add post_init hook to allow skip discovery | IDF-4817:  [PR12](https://github.com/lwip-tcpip/lwip/pull/12), [P10194](https://savannah.nongnu.org/patch/?10194) |
 | [319d4d3c](https://github.com/david-cermak/esp-lwip/commit/319d4d3c) | napt: Add basic support for NAT by martin-ger | IDF-4800 |
-| [bc507222](https://github.com/david-cermak/esp-lwip/commit/bc507222) | ipv6: Add error check on joining incorrect multicast address | IDF-4799 |
+| [bc507222](https://github.com/david-cermak/esp-lwip/commit/bc507222) | ipv6: Add error check on joining incorrect multicast address | IDF-4799:  [P10199](https://savannah.nongnu.org/patch/?10199) |
 | [72105e53](https://github.com/david-cermak/esp-lwip/commit/72105e53) | tcp: Make retransmission timeout (RTO) configurable | IDF-4798:  [P10197](https://savannah.nongnu.org/patch/?10197) |
 | [0a9dad95](https://github.com/david-cermak/esp-lwip/commit/0a9dad95) | api_msg: Support sock close from another thread | IDF-4794 |
 | [5f246f5f](https://github.com/david-cermak/esp-lwip/commit/5f246f5f) | ci: Add unit test suite to validate tcp state transitions | IDF-4797:  [PR13](https://github.com/lwip-tcpip/lwip/pull/13) |
