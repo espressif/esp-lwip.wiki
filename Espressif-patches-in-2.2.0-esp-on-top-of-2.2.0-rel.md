@@ -1,80 +1,65 @@
-| commit id | summary/ MR | Status |
+| commit id | summary     | refs to other branches |
 |-----------|-------------|-----------------|
-| 30a81229 | fix(ci): Remove invalid/non-unicode chars |  |
-| fb088850 | feat(lwip):add fall back dns config in menuconfig |  |
-| c7b503cf | lwip_debug: Fixed string format error in ip6 and napt |  |
-| 4fff9b34 | dns: fix init with only ipv4 enabled |  |
-| 78c47ff4 | bugfix for optimize tcp connection |  |
-| f2066346 | napt: restore to the initial state in deinit |  |
-| 9906dc6f | napt: Fix ip_portmap_add() to keep only one port mapping |  |
-| 425890ac | napt: Fix clean compilation |  |
-| 669e9d83 | napt: Fix IP forwarding when forward netif enable NAPT |  |
-| d62fde77 | napt/stats: Move some napt counters to stats module |  |
-| e85a48cf | ip_napt_maint: Fix timestamp overflow handling (2.1.3) |  |
-| c07ad66b | napt: Fixes and improvements (2.1.3) |  |
-| 4f9a4b0b | Add sbom descripton file for Software BOM |  |
-| e522d469 | lwip/napt: Added necessary #include to lwip_napt.h |  |
-| 47a651f1 | lwip/napt: Added option to enable or disable Port mapping in NAPT. |  |
-| 88921379 | lwip: add LWIP ND6 config |  |
-| d0576b4b | Fix: Added check to ensure safe restart of dhcp fine timer |  |
-| 62c3824c | Fix print format issues repored for -Wformat |  |
-| c423df50 | test: Fix test apps linux port alloc size |  |
-| 9bf9d5e0 | lower the dhcp discover and request retry backoff time |  |
-| fd43ff8a | ip6: add a hook for ip6 source address selection |  |
-| 7468d3ff | netdb:fixed bug for getaddrinfo returns null when IPV4 mapped address |  |
-| a9db3e51 | dhcp: Fix dhcp_fine_tmr() not to use netif after free |  |
-| 6d9860ff | tcp_in/ooseq: Fix incorrect segment trim when FIN moved |  |
-| 32d6e478 | netdb:fixed addrtype and length in gethostbyname |  |
-| 5c8fe2d7 | lwip/napt: Added api to enable/disable napt based on lwip netif. |  |
-| f8a09fa9 | dhcp: Fixed ondemand fine timer to allow more dhcp clients |  |
-| 18e04a66 | Fixes d058bbbe to unref socket for both core-lock configs |  |
-| 32637b56 | dhcp:init fine timer when dhcp start |  |
-| a9d1c7a3 | lwip:optimization lwip ip6 reassembly timer |  |
-| 812bb8c3 | optimization lwip ip4 reassembly timer |  |
-| d45b8f18 | lwip:optimization lwip dns timer |  |
-| 6a503a09 | reduce the DHCP Request timeout |  |
-| 0921e239 | lwip:Bugfix for get ip fail when stress test |  |
-| 0bd00d76 | lwip timer:optimization dhcp fine timer |  |
-| 0ea5ca5d | tcp/close: Fix clean socket closure when lignering |  |
-| 962742ea | tcp_in: Fix incomplete closure if linger active |  |
-| e2af82e3 | ci: fix whitespaces in 0866f578 |  |
-| b1c9cf33 | dhcp: Add dhcp state debug info |  |
-| bd25dcfd | test/napt: Add unit test for IP forward with PBUF_REF | IDF-4797:  [P10207](https://savannah.nongnu.org/patch/?10207) |
-| f464a0ed | napt: Fix PBUF_REF type to clone the pbuf before forwarding | IDF-4800 |
-| 3e6dc315 | timeout: Add function for deinit system timers | IDF-4847:  [P10198](https://savannah.nongnu.org/patch/?10198), [P10013](https://savannah.nongnu.org/patch/?10013), [P10179](https://savannah.nongnu.org/patch/?10179), [B58817](https://savannah.nongnu.org/bugs/?58817) |
-| bdc34b85 | sntp: Fix client receive KOD packet that make pool MEMP_SYS_TIMEOUT not be freed | IDF-4847:  [P10198](https://savannah.nongnu.org/patch/?10198), [P10013](https://savannah.nongnu.org/patch/?10013), [P10179](https://savannah.nongnu.org/patch/?10179), [B58817](https://savannah.nongnu.org/bugs/?58817) |
-| 6a1cf041 | dns: Fix server_idx increasing to DNS_MAX_SERVERS and trigger the LWIP_ASSERT | IDF-4839 |
-| c89a1b14 | tcp_in: Flag the pcb as closing if TCP_EVENT_CLOSED refused | IDF-4847:  [P10198](https://savannah.nongnu.org/patch/?10198), [P10013](https://savannah.nongnu.org/patch/?10013), [P10179](https://savannah.nongnu.org/patch/?10179), [B58817](https://savannah.nongnu.org/bugs/?58817) |
-| 34a106da | slip: Fix SLIP RX linked list append. | IDF-4847:  [P10198](https://savannah.nongnu.org/patch/?10198), [P10013](https://savannah.nongnu.org/patch/?10013), [P10179](https://savannah.nongnu.org/patch/?10179), [B58817](https://savannah.nongnu.org/bugs/?58817) |
-| 3677b8ce | tcp_in: Fix for potential segment overflow | IDF-4852 |
-| 0c1e70d7 | nd6: Queue IPv6 packets while ND6 inprogress | IDF-4849 |
-| 8f913cfe | arp: Return ERR_MEM on ARP queue full | IDF-4849 |
-| 8cae3546 | ip_frag: Drop IPv6 packets larger than MTU | IDF-4846:  [P10199](https://savannah.nongnu.org/patch/?10199) |
-| 4c1b9985 | sockets: Fix free-select-locked  after udp close | IDF-4794 |
-| 3263bed2 | ip_frag: Drop IPv4 packets larger than MTU | IDF-4846:  [P10199](https://savannah.nongnu.org/patch/?10199) |
-| 271d4323 | api_msg: Fixes for sock close from another thread | IDF-4794 |
-| 4cbc102d | sockets: Fix potential race when socket is closed already | IDF-4794 |
-| a828c121 | sockets: Fix select-waiter when socket closed abruptly | IDF-4794 |
-| 4d7f02ec | ipv6: Support IPv4/IPv6 mapped PCBs | IDF-4845 |
-| 5db9e1aa | autoip: Make max-conflics and rate-limit configurable | IDF-4843 |
-| 7aa24336 | fix(ci): Add  CI fixes or ESP_DNS opts |  |
-| 8769d793 | dns: Add API to clear dns cache | IDF-4839 |
-| bca92d70 | dns: Support for fallback DNS server | IDF-4839 |
-| 357db3ba | igmp/mld6: Add on-demand timers config | IDF-4837 |
-| f03f1e42 | fix(dhcp_test): Fix TEST_LWIP_DHCP_OPTS not to check nr of Tx ARPs |  |
-| 58266d4a | dhcp/test: Add dhcp option tests for platform hooks | IDF-4817:  [P10207](https://savannah.nongnu.org/patch/?10207), [P10194](https://savannah.nongnu.org/patch/?10194) |
-| 4d23c093 | dhcp: Continuously try to rebind in t2 (if failed in t1) | IDF-4817:  [P10207](https://savannah.nongnu.org/patch/?10207), [P10194](https://savannah.nongnu.org/patch/?10194) |
-| fc99586f | dhcp: Add post_init hook to allow skip discovery | IDF-4817:  [P10207](https://savannah.nongnu.org/patch/?10207), [P10194](https://savannah.nongnu.org/patch/?10194) |
-| 275a8055 | ip_forward: Reset IP checksums only on netifs with CHECKSUM_GEN_IP |  |
-| bd421e97 | fix(ci): additional CI fixes |  |
-| a667ef4d | fix(ci): Fix lwipopts for the default builds |  |
-| d0d44faf | napt: Add basic support for NAT by martin-ger | IDF-4800 |
-| cfe26ae7 | ipv6: Add error check on joining incorrect multicast address | IDF-4799:  [P10199](https://savannah.nongnu.org/patch/?10199) |
-| ec05aa9e | api_msg: Support sock close from another thread | IDF-4794 |
-| 0be9f4ae | CI: lingering not fixed yet -> pass the test by less attempts |  |
-| ad22b700 | fix cmake list append |  |
-| 2c344c56 | fix: Ci extra format args... |  |
-| 7ea66d7c | ci: Added simple CI check |  |
-| 8bfbff19 | optimize add TCP ooseq buf timeout configuration |  |
-| 497960c2 | Lwip:add TCP Fin2 timeout configuration |  |
-| 8078776b | ci: Update esp-lwip's version to 2.2.0-esp |  |
+| [f150e232](https://github.com/espressif/esp-lwip/commit/f150e232) | ci/docs: Update CHANGELOG and publish v2.2.0-esp | 2.1.3-esp: [2f700738](https://github.com/espressif/esp-lwip/commit/2f700738) [0866f578](https://github.com/espressif/esp-lwip/commit/0866f578) [ec115c72](https://github.com/espressif/esp-lwip/commit/ec115c72) [8a5a30dd](https://github.com/espressif/esp-lwip/commit/8a5a30dd) [6b734bbb](https://github.com/espressif/esp-lwip/commit/6b734bbb) [b5934a2c](https://github.com/espressif/esp-lwip/commit/b5934a2c) [a9664395](https://github.com/espressif/esp-lwip/commit/a9664395) [c35e4d32](https://github.com/espressif/esp-lwip/commit/c35e4d32) [2ee3cbe69](https://github.com/espressif/esp-lwip/commit/2ee3cbe69) [f978e87f](https://github.com/espressif/esp-lwip/commit/f978e87f) [3aa82745](https://github.com/espressif/esp-lwip/commit/3aa82745) [729d724c](https://github.com/espressif/esp-lwip/commit/729d724c) [90b2a6b4](https://github.com/espressif/esp-lwip/commit/90b2a6b4) [73a92e31](https://github.com/espressif/esp-lwip/commit/73a92e31) [00f5e179](https://github.com/espressif/esp-lwip/commit/00f5e179) [5231c8da](https://github.com/espressif/esp-lwip/commit/5231c8da) [72105e53](https://github.com/espressif/esp-lwip/commit/72105e53) [239918cc](https://github.com/espressif/esp-lwip/commit/239918cc) [5f246f5f](https://github.com/espressif/esp-lwip/commit/5f246f5f) [f50c87da](https://github.com/espressif/esp-lwip/commit/f50c87da) [4a2fb780](https://github.com/espressif/esp-lwip/commit/4a2fb780) [08f1b41d](https://github.com/espressif/esp-lwip/commit/08f1b41d)  |
+| [3a393c9b](https://github.com/espressif/esp-lwip/commit/3a393c9b) | dns: Add support for external resolve hook in TCPIP context | 2.1.3-esp: [0606eed9](https://github.com/espressif/esp-lwip/commit/0606eed9)  |
+| [0deed15b](https://github.com/espressif/esp-lwip/commit/0deed15b) | nd6: Handle NS packets without LL opt to send NA response | 2.1.3-esp: [6bc36ec0](https://github.com/espressif/esp-lwip/commit/6bc36ec0)  |
+| [fbce255b](https://github.com/espressif/esp-lwip/commit/fbce255b) | ppp: Add mbedtls includes to PPP auth methods if lwip uses it | 2.1.3-esp: [e8d05138](https://github.com/espressif/esp-lwip/commit/e8d05138)  |
+| [ab2870db](https://github.com/espressif/esp-lwip/commit/ab2870db) | dns: Add support to set dnsserver() with netif if enabled | 2.1.3-esp: [3a3d1fb3](https://github.com/espressif/esp-lwip/commit/3a3d1fb3)  |
+| [dcb01b91](https://github.com/espressif/esp-lwip/commit/dcb01b91) | dns: Add support for multiple DNS/IP records | 2.1.3-esp: [f1746813](https://github.com/espressif/esp-lwip/commit/f1746813) [bced058f](https://github.com/espressif/esp-lwip/commit/bced058f)  |
+| [6e7c96f5](https://github.com/espressif/esp-lwip/commit/6e7c96f5) | api_msg: Fix unused local variable if LWIP_NETCONN_SEM_PER_THREAD=1 | 2.1.3-esp: [aa4f6e78](https://github.com/espressif/esp-lwip/commit/aa4f6e78)  |
+| [fb0faa4d](https://github.com/espressif/esp-lwip/commit/fb0faa4d) | api_msg: Add fail-safe error handling for semaphore allocation failure | 2.1.3-esp: [a1bd9e44](https://github.com/espressif/esp-lwip/commit/a1bd9e44)  |
+| [3380732a](https://github.com/espressif/esp-lwip/commit/3380732a) | Fix gcc -fanalyzer warnings in icmp6.c and udp.c | 2.1.3-esp: [4297782b](https://github.com/espressif/esp-lwip/commit/4297782b)  |
+| [0199ba3b](https://github.com/espressif/esp-lwip/commit/0199ba3b) | nd6: Add support to force router forwarding flag in NA | 2.1.3-esp: [542ba299](https://github.com/espressif/esp-lwip/commit/542ba299)  |
+| [9aae28d0](https://github.com/espressif/esp-lwip/commit/9aae28d0) | api_msg: Fix potential tcp_abort() thread safety issue | 2.1.3-esp: [10197b21](https://github.com/espressif/esp-lwip/commit/10197b21)  |
+| [353e8ff2](https://github.com/espressif/esp-lwip/commit/353e8ff2) | timers: Conditionally enable ACD timer per DHCP ARP check (2.2.0) | 2.2.0 only |
+| [6091d39e](https://github.com/espressif/esp-lwip/commit/6091d39e) | ci: Remove invalid/non-unicode chars (2.2.0) | 2.2.0 only |
+| [c7c39964](https://github.com/espressif/esp-lwip/commit/c7c39964) | dns: Fix fallback server init config with preferred IP4 | 2.1.3-esp: [5aab73d7](https://github.com/espressif/esp-lwip/commit/5aab73d7) [f7922143](https://github.com/espressif/esp-lwip/commit/f7922143)  |
+| [b58c9660](https://github.com/espressif/esp-lwip/commit/b58c9660) | tcp: Fix retransmission timeout handling for TCP connections in SYN_RCVD state | 2.1.3-esp: [6bf7044c](https://github.com/espressif/esp-lwip/commit/6bf7044c)  |
+| [3462f21a](https://github.com/espressif/esp-lwip/commit/3462f21a) | napt: Fixes and improvements (2.2.0) | 2.1.3-esp: [fadb9109](https://github.com/espressif/esp-lwip/commit/fadb9109) [5c4f899f](https://github.com/espressif/esp-lwip/commit/5c4f899f) [d65ad241](https://github.com/espressif/esp-lwip/commit/d65ad241) [7033e26f](https://github.com/espressif/esp-lwip/commit/7033e26f) [bc78df87](https://github.com/espressif/esp-lwip/commit/bc78df87) [b55e64ae](https://github.com/espressif/esp-lwip/commit/b55e64ae) [a7e0a50c](https://github.com/espressif/esp-lwip/commit/a7e0a50c) [f5c43549](https://github.com/espressif/esp-lwip/commit/f5c43549)  |
+| [faa7ff4f](https://github.com/espressif/esp-lwip/commit/faa7ff4f) | Add sbom descripton file for Software BOM | 2.1.3-esp: [f07097d7](https://github.com/espressif/esp-lwip/commit/f07097d7)  |
+| [0a1828f7](https://github.com/espressif/esp-lwip/commit/0a1828f7) | nd6: Add support to enable/disable ND6 protocol | 2.1.3-esp: [7896c6ca](https://github.com/espressif/esp-lwip/commit/7896c6ca)  |
+| [a5b12956](https://github.com/espressif/esp-lwip/commit/a5b12956) | Fix printf format warnings with strict -Wformat | 2.1.3-esp: [894e387f](https://github.com/espressif/esp-lwip/commit/894e387f) [f5c43549](https://github.com/espressif/esp-lwip/commit/f5c43549)  |
+| [46c037d5](https://github.com/espressif/esp-lwip/commit/46c037d5) | test: Fix test apps linux port alloc size | 2.1.3-esp: [d6b00609](https://github.com/espressif/esp-lwip/commit/d6b00609)  |
+| [966a90af](https://github.com/espressif/esp-lwip/commit/966a90af) | ip6: Add hook for IP6 source address selection | 2.1.3-esp: [57c29648](https://github.com/espressif/esp-lwip/commit/57c29648)  |
+| [3a924184](https://github.com/espressif/esp-lwip/commit/3a924184) | netdb: Fix getaddrinfo() bug returning NULL on IP4 mapped address | 2.1.3-esp: [dafc8225](https://github.com/espressif/esp-lwip/commit/dafc8225)  |
+| [a1a9b034](https://github.com/espressif/esp-lwip/commit/a1a9b034) | tcp_in/ooseq: Fix incorrect segment trim when FIN moved | 2.1.3-esp: [9e62afff](https://github.com/espressif/esp-lwip/commit/9e62afff)  |
+| [d6a2a9c0](https://github.com/espressif/esp-lwip/commit/d6a2a9c0) | netdb: Fix addrtype and length in gethostbyname | 2.1.3-esp: [aee6b3ed](https://github.com/espressif/esp-lwip/commit/aee6b3ed)  |
+| [b79877bd](https://github.com/espressif/esp-lwip/commit/b79877bd) | napt: Add support to enable/disable NAPT port mapping | 2.1.3-esp: [6fba06a7](https://github.com/espressif/esp-lwip/commit/6fba06a7)  |
+| [a278990b](https://github.com/espressif/esp-lwip/commit/a278990b) | napt: Add support to enable/disable NAPT using netif handle | 2.1.3-esp: [280c3d61](https://github.com/espressif/esp-lwip/commit/280c3d61) [90009cc2](https://github.com/espressif/esp-lwip/commit/90009cc2)  |
+| [15e29ca9](https://github.com/espressif/esp-lwip/commit/15e29ca9) | dhcp: Fix on-demand fine timer on more dhcp clients | 2.1.3-esp: [705dd71d](https://github.com/espressif/esp-lwip/commit/705dd71d) [86df9f44](https://github.com/espressif/esp-lwip/commit/86df9f44) [d5e56d06](https://github.com/espressif/esp-lwip/commit/d5e56d06) [8dad8d3e](https://github.com/espressif/esp-lwip/commit/8dad8d3e)  |
+| [b1ceb9d0](https://github.com/espressif/esp-lwip/commit/b1ceb9d0) | ip6: Add on-demand timer config for IP6 reassembly timer | 2.1.3-esp: [9813ea9a](https://github.com/espressif/esp-lwip/commit/9813ea9a)  |
+| [2dcdc98e](https://github.com/espressif/esp-lwip/commit/2dcdc98e) | ip4: Add on-demand timer config for IP4 reassembly timer | 2.1.3-esp: [ce1a7099](https://github.com/espressif/esp-lwip/commit/ce1a7099)  |
+| [3d8cbaa9](https://github.com/espressif/esp-lwip/commit/3d8cbaa9) | dns: Add on-demand timer config for DNS timer | 2.1.3-esp: [6b0bfc2e](https://github.com/espressif/esp-lwip/commit/6b0bfc2e)  |
+| [03060d32](https://github.com/espressif/esp-lwip/commit/03060d32) | dhcp: Reduce discover and request retry backoff time | 2.1.3-esp: [33912690](https://github.com/espressif/esp-lwip/commit/33912690) [269a58f1](https://github.com/espressif/esp-lwip/commit/269a58f1)  |
+| [65dd329f](https://github.com/espressif/esp-lwip/commit/65dd329f) | dhcp: Add on-demand timer config for dhcp fine timer | 2.1.3-esp: [2c6482ba](https://github.com/espressif/esp-lwip/commit/2c6482ba) [c3e9aa1c](https://github.com/espressif/esp-lwip/commit/c3e9aa1c)  |
+| [3f6b4280](https://github.com/espressif/esp-lwip/commit/3f6b4280) | tcp/close: Fix clean socket closure when lingering | 2.1.3-esp: [316cfc17](https://github.com/espressif/esp-lwip/commit/316cfc17)  |
+| [88136ab1](https://github.com/espressif/esp-lwip/commit/88136ab1) | tcp_in: Fix incomplete closure if linger active | 2.1.3-esp: [8b599aa1](https://github.com/espressif/esp-lwip/commit/8b599aa1)  |
+| [731f5248](https://github.com/espressif/esp-lwip/commit/731f5248) | dhcp: Add logging of DHCP state changes | 2.1.3-esp: [1343f47b](https://github.com/espressif/esp-lwip/commit/1343f47b)  |
+| [620c58d6](https://github.com/espressif/esp-lwip/commit/620c58d6) | napt: Fix PBUF_REF type to clone the pbuf before forwarding | 2.1.3-esp: [4a05f397](https://github.com/espressif/esp-lwip/commit/4a05f397) [e9704b8a](https://github.com/espressif/esp-lwip/commit/e9704b8a)  |
+| [2ba900e2](https://github.com/espressif/esp-lwip/commit/2ba900e2) | timeout: Add function for deinit system timers | 2.1.3-esp: [5446609a](https://github.com/espressif/esp-lwip/commit/5446609a)  |
+| [85ca28b8](https://github.com/espressif/esp-lwip/commit/85ca28b8) | sntp: Fix KOD packet reception causing MEMP_SYS_TIMEOUT pool not be freed | 2.1.3-esp: [e8c46a56](https://github.com/espressif/esp-lwip/commit/e8c46a56)  |
+| [5861ff08](https://github.com/espressif/esp-lwip/commit/5861ff08) | dns: Fix server_idx overflow to DNS_MAX_SERVERS triggering LWIP_ASSERT | 2.1.3-esp: [9247429e](https://github.com/espressif/esp-lwip/commit/9247429e)  |
+| [c97293f5](https://github.com/espressif/esp-lwip/commit/c97293f5) | tcp_in: Flag the pcb as closing if TCP_EVENT_CLOSED refused | 2.1.3-esp: [223101f1](https://github.com/espressif/esp-lwip/commit/223101f1)  |
+| [8185cbce](https://github.com/espressif/esp-lwip/commit/8185cbce) | slip: Fix SLIP RX linked list append. | 2.1.3-esp: [84e02732](https://github.com/espressif/esp-lwip/commit/84e02732)  |
+| [814c00f5](https://github.com/espressif/esp-lwip/commit/814c00f5) | tcp_in: Fix for potential segment overflow | 2.1.3-esp: [9d6459ec](https://github.com/espressif/esp-lwip/commit/9d6459ec)  |
+| [73a598fc](https://github.com/espressif/esp-lwip/commit/73a598fc) | nd6: Return ERR_MEM if ND6 queue is full | 2.1.3-esp: [a46014d2](https://github.com/espressif/esp-lwip/commit/a46014d2)  |
+| [37b10cbd](https://github.com/espressif/esp-lwip/commit/37b10cbd) | arp: Return ERR_MEM if ARP queue is full | 2.1.3-esp: [00585644](https://github.com/espressif/esp-lwip/commit/00585644)  |
+| [31851282](https://github.com/espressif/esp-lwip/commit/31851282) | ip_frag: Drop IPv6 packets larger than MTU | 2.1.3-esp: [70d46d23](https://github.com/espressif/esp-lwip/commit/70d46d23)  |
+| [ffe6efe9](https://github.com/espressif/esp-lwip/commit/ffe6efe9) | ip_frag: Drop IPv4 packets larger than MTU | 2.1.3-esp: [83edc198](https://github.com/espressif/esp-lwip/commit/83edc198)  |
+| [7496451d](https://github.com/espressif/esp-lwip/commit/7496451d) | ipv6: Support IPv4/IPv6 mapped PCBs | 2.1.3-esp: [c0fa16fb](https://github.com/espressif/esp-lwip/commit/c0fa16fb)  |
+| [b025ebb7](https://github.com/espressif/esp-lwip/commit/b025ebb7) | autoip: Make max-conflics and rate-limit configurable | 2.1.3-esp: [9752eb5f](https://github.com/espressif/esp-lwip/commit/9752eb5f)  |
+| [4f4eb567](https://github.com/espressif/esp-lwip/commit/4f4eb567) | dns: Add API to clear dns cache | 2.1.3-esp: [95048339](https://github.com/espressif/esp-lwip/commit/95048339)  |
+| [bb71a46b](https://github.com/espressif/esp-lwip/commit/bb71a46b) | dns: Support for fallback DNS server | 2.1.3-esp: [771421c8](https://github.com/espressif/esp-lwip/commit/771421c8)  |
+| [112f1255](https://github.com/espressif/esp-lwip/commit/112f1255) | igmp/mld6: Add on-demand timers config | 2.1.3-esp: [7d3b07fd](https://github.com/espressif/esp-lwip/commit/7d3b07fd)  |
+| [52b30c9a](https://github.com/espressif/esp-lwip/commit/52b30c9a) | dhcp/test: Fix dhcp-opts test to calc ticks from ESP platform hooks | 2.2.0 only |
+| [5adabc71](https://github.com/espressif/esp-lwip/commit/5adabc71) | dhcp/test: Add dhcp option tests for platform hooks | 2.1.3-esp: [632ac61f](https://github.com/espressif/esp-lwip/commit/632ac61f)  |
+| [8d51acc9](https://github.com/espressif/esp-lwip/commit/8d51acc9) | dhcp: Continuously try to rebind in t2 (if failed in t1) | 2.1.3-esp: [0633e7d1](https://github.com/espressif/esp-lwip/commit/0633e7d1)  |
+| [0d238cb7](https://github.com/espressif/esp-lwip/commit/0d238cb7) | dhcp: Add post_init hook to allow skip discovery | 2.1.3-esp: [14bba8e3](https://github.com/espressif/esp-lwip/commit/14bba8e3)  |
+| [8145bb96](https://github.com/espressif/esp-lwip/commit/8145bb96) | ip_forward: Reset IP checksums only on netifs with CHECKSUM_GEN_IP | 2.2.0 only |
+| [39773525](https://github.com/espressif/esp-lwip/commit/39773525) | napt: Add basic support for NAT by martin-ger | 2.1.3-esp: [319d4d3c](https://github.com/espressif/esp-lwip/commit/319d4d3c)  |
+| [8b1edee8](https://github.com/espressif/esp-lwip/commit/8b1edee8) | ipv6: Add error check on joining incorrect multicast address | 2.1.3-esp: [bc507222](https://github.com/espressif/esp-lwip/commit/bc507222)  |
+| [e44e0c04](https://github.com/espressif/esp-lwip/commit/e44e0c04) | sockets: Add support for socket close from another thread | 2.1.3-esp: [0a9dad95](https://github.com/espressif/esp-lwip/commit/0a9dad95) [d058bbbe](https://github.com/espressif/esp-lwip/commit/d058bbbe) [46227e21](https://github.com/espressif/esp-lwip/commit/46227e21) [d058bbbe](https://github.com/espressif/esp-lwip/commit/d058bbbe) [882716f7](https://github.com/espressif/esp-lwip/commit/882716f7) [8cf7089c](https://github.com/espressif/esp-lwip/commit/8cf7089c) [66666948](https://github.com/espressif/esp-lwip/commit/66666948)  |
+| [f49974d8](https://github.com/espressif/esp-lwip/commit/f49974d8) | ci: Add simple CI test | 2.2.0 only |
+| [531e7999](https://github.com/espressif/esp-lwip/commit/531e7999) | tcp: Make TCP OOSEQ timeout configurable | 2.1.3-esp: [4a8286ab](https://github.com/espressif/esp-lwip/commit/4a8286ab)  |
+| [403ee146](https://github.com/espressif/esp-lwip/commit/403ee146) | tcp: Make TCP FIN2 timeout configurable | 2.1.3-esp: [9bad641b](https://github.com/espressif/esp-lwip/commit/9bad641b)  |
+| [8078776b](https://github.com/espressif/esp-lwip/commit/8078776b) | ci: Update esp-lwip's version to 2.2.0-esp | 2.2.0 only |
